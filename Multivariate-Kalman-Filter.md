@@ -40,12 +40,16 @@ We decided to expand on our previous Kalman filter by adding velocity as a state
 
 This is the same form x bar will have after transformation.
 
-## State transition function (Fx + Bu)
+### State transition function (Fx + Bu)
 Our state transition function looks like this:
 
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/expanded_predictx.png)
 
 Because we have a control function (Bu) that includes the command velocity in x bar, we designed F so that the velocity is is removed from x in the matrix multiplication so it isn't counted twice. Bu also adds the change in x over the last time step to the previous x, so x bar ultimately carries the updated position and new command velocity!
+
+** note: add system dynamics equation for clarity
+
+
 
 
 
