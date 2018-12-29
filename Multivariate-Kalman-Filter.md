@@ -51,11 +51,21 @@ We want to discretize this equation using vectors in order to create our state t
 
 Because we have a control function (Bu) that includes the command velocity in x bar, we designed F so that the velocity is is removed from x in the matrix multiplication so it isn't counted twice. Bu also adds the change in x over the last time step to the previous x, so x bar ultimately carries the updated position and new command velocity!
 
-### Covariance and Process Noise Matrices (P and Q)
+### Covariance and Process Noise Matrices (P and Q) -- Connor please take a look at this
 
 The equation governing covariance for our system looks like:
 
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/covariance_predict.png)
+
+Let's break this down:
+
+P is our covariance matrix, which contains the variances of x position and velocity. Initially, this is all it contains. Over time, it will include the covariance between these two variances in the diagonals. ???
+
+F is the same as before, and updates the covariance matrix (P) according to our model of the system. In this case, it reduces the covariance matrix to only account for the variance in x. 
+
+The process noise matrix, Q, then adds back in the variance in velocity... ??
+
+Overall, Charlie isn't sure why this is.
 
 # Designing the Update Equations
 
