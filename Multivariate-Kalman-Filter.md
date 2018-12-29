@@ -33,7 +33,7 @@ Here's where we unpack what the heck these equations mean:
 
 As a reminder, the results of these equations we want are a new x position from the last movement and command velocity carried in a vector (x bar), and a new covariance matrix that represents how much we trust our model compared to the real world with new information.
 
-### Choosing state variables (x and x bar)
+### Choosing state variables (x and x dot)
 We decided to expand on our previous Kalman filter by adding velocity as a state variable, while still working with one dimensional movement. This means we now have two state variables, position and velocity, contained in the colorful x vector below:
 
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/xvector.png)
@@ -41,13 +41,28 @@ We decided to expand on our previous Kalman filter by adding velocity as a state
 This is the same form x bar will have after transformation.
 
 ### State transition function (Fx + Bu)
-Our state transition function looks like this:
+The equation of motion for our one-dimensional system looks like this:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/dynamic_eq.png)
+
+We want to discretize this equation using vectors in order to create our state transition function. This ends up looking like this:
 
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/expanded_predictx.png)
 
 Because we have a control function (Bu) that includes the command velocity in x bar, we designed F so that the velocity is is removed from x in the matrix multiplication so it isn't counted twice. Bu also adds the change in x over the last time step to the previous x, so x bar ultimately carries the updated position and new command velocity!
 
-** note: add system dynamics equation for clarity
+### Covariance and Process Noise Matrices (P and Q)
+
+The equation governing covariance for our system looks like:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/covariance_predict.png)
+
+# Designing the Update Equations
+
+* K
+* y
+* I
+* H
 
 
 
