@@ -67,10 +67,33 @@ The process noise matrix, Q, then adds back in the variance in velocity... ??
 
 Overall, Charlie isn't sure why this is.
 
-# Designing the Update Equations
+## Designing the Update Equations
+As a reminder, here are the equations that determine the update step:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/update_eqs2.png)
+
+### Measurement function
+We'll begin with the first equation:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/x_update.png)
+
+In plain words, this is adding the residual (the difference between the prior and measurement) scaled by the Kalman gain (how much we trust each of those) to the prior (x bar) to get our new estimate of our location.
+
+#### Residual (y) 
+
+The first step to design this equation is to figure out how to get our residual, the difference between our measurement and our prior from the predict step. We need both the measurement and the prior to have the same form in order to do this. However, the prior, x bar, is a vector that contains both position and velocity-- so we need to extract only the position from it. We do this with a measurement function, H, making the residual calculation looks like this:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_residual.png)
+
+where y is the residual, z is the measurement, x bar is our prior, and H is the measurement function. So if H converts x bar into a 1x1 matrix, what should it look like?
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_residual_full.png)
+
+As you can see, it is a very simple matrix, but it does its job well! We get a residual between the measurement and prior position at the end.
+
+#### Kalman Gain (K)
 
 * K
-* y
 * I
 * H
 
