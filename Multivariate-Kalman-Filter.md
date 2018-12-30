@@ -73,6 +73,8 @@ As a reminder, here are the equations that determine the update step:
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/update_eqs2.png)
 
 ### Measurement function
+** Note: reorder, calculate system uncertainty first and subdivide into x and P
+
 We'll begin with the first equation:
 
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/x_update.png)
@@ -91,7 +93,32 @@ where y is the residual, z is the measurement, x bar is our prior, and H is the 
 
 As you can see, it is a very simple matrix, but it does its job well! We get a residual between the measurement and prior position at the end.
 
-#### Kalman Gain (K)
+Now, we will move on to the equation for updating the covariance of the system.
+
+### Covariance Equation
+
+[image: P = (I - KH)P bar]
+
+### System uncertainty
+** Note: This is a jump according to previous formatting, will need to edit for clarity
+
+Once again, we need to convert the prior covariance matrix to a covariance matrix in the measurement space. We do this using this equation:
+
+[image: S = HPH^T + R]
+
+where S is system uncertainty, H is the measurement function from before, P bar is the prior covariance calculated in the predict step, and R is the measured covariance of the system.
+
+#### Kalman Gain
+We then use the system uncertainty to calculate the Kalman Gain, in order to weight the residual we calculated earlier. The equation to calculate Kalman Gain looks like this:
+
+[image: K = PbarH^TS^-1]
+
+This equation converts our prior covariance (P bar) into the measurement space with the transpose of our measurement function, and then does the linear algebra equivalent of dividing by our system uncertainty (which is the sum of the prior and measurement). This gives us a ratio between the measurement and prior covariance.
+
+### Covariance Update
+We can now come full circle with our state and covariance updates.
+
+
 
 * K
 * I
