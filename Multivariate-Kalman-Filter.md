@@ -96,24 +96,24 @@ Our next goal is to calculate the Kalman Gain, but in order to do so we must fir
 
 We need to convert the prior covariance matrix to a covariance matrix in the measurement space, and then add our new covariance measurement. We do this using this equation:
 
-[image: S = HPH^T + R]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_S.png)
 
 where S is system uncertainty, H is the measurement function from before, P_bar is the prior covariance calculated in the predict step, and R is the measured covariance of the system.
 
 Inserting the measurement function (H), our covariance prior (P_bar), and our measurement (R), we get:
 
-[image]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_S_expanded.png)
 
 You can see it reduces our prior covariance matrix down to a 1x1 matrix of the variance in x. There is no longer any covariance, because there isn't a measured variance in velocity to relate to. It then adds the measured variance, so we get the total system uncertainty with new information.
 
 ### Kalman Gain (K)
 Now we can finally calculate Kalman Gain using the system uncertainty. We will use this to weight the residual later. The equation to calculate Kalman Gain looks like this:
 
-[image: K = PbarH^TS^-1]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_K.png)
 
 This equation converts our prior covariance (P_bar) into the measurement space with the transpose of our measurement function, and then does the linear algebra equivalent of dividing by our system uncertainty. This gives us a ratio between the measurement and prior covariance. Using our inputs, it looks like this:
 
-[image]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_K_expanded.png)
 
 ### Calculate the residual (y)
 
@@ -130,7 +130,7 @@ Now we have the residual between the measured (z) and prior (x) positions!
 ### Putting it all together
 Now we can finally circle back to these equations:
 
-[two update equations]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/update_eqs2.png)
 
 #### x_bar update
 
@@ -140,18 +140,22 @@ We'll begin by updating our x position and velocity:
 
 where x is our poster, x_bar is our prior, K is our Kalman Gain, and y is the residual. In plain words, this is adding the residual scaled by the Kalman gain to the prior (x_bar) to get our new estimate of our location. All together, it looks like this:
 
-[image]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_x_expanded.png)
 
 Looks messy, right? We're very glad to have numpy's linear algebra functions. 
 
 #### Covariance Update
 Next, we have the covariance update:
 
-[image: P = (I-KH)Pbar]
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_P.png)
 
 where I is the identity matrix, which is how we represent '1' as a matrix. K is the Kalman Gain we calculated earlier, H is the measurement function, and P_bar is the prior covariance matrix.
 
 This equation gives gives us a proportion of the prior covariance, meaning the updated covariance is always smaller. This means that we become more confident in our position with each update.
+
+All together, we get:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_P_expanded.png)
 
 ** Note: add info about changes in KG and how this affects P
 
