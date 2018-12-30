@@ -20,12 +20,14 @@ In the first equation, x_bar (orange) and x (red) are vectors of the state varia
 
 In the second equation, P_bar (blue) and P (green) are covariance matrices of the system, F is the same matrix as before, and Q is the process covariance matrix. P contains the expected variance of the state variables and their covariances (how the variances depend on each other), which tells us how accurate we can expect our model to be. This equation updates it over the past time step using F, and uses Q to account for uncertainty between the model and the world.
 
-Together, these equations serve as the model for our system. From them, we obtain our priors of where we believe we are, and with how much certainty. These will be updated in the (you guessed it) update step.
+Together, these equations serve as the model for our system. From them, we obtain our priors of where we believe we are, and with how much certainty. These will be compared to and updated with measurements in the (you guessed it) update step.
 
 ### Update
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/update_eqs2.png)
 
-The new variables here are K, y, I, and H. In short, K is the Kalman gain, y is the residual (or difference) between the prediction and measurement, H is the measurement function (which defines the conversion from state variables to measurement variables), and I is an identity matrix. Overall, the first equation represents weighing the measurement and prior against each other in order to obtain a better prediction of our position. The second equation represents an updated covariance matrix with the new measurement information. The new x vector and P matrix are our posteriors, which represent our final estimate of where we are in this iteration. They will be fed back into the predict step for the next moment in time.
+The new variables here are K, y, I, and H. In short, K is the Kalman gain, y is the residual (or difference) between the prediction and measurement, H is the measurement function (which defines the conversion from state variables to measurement variables), and I is an identity matrix. 
+
+Overall, the first equation represents weighing the measurement and prior against each other in order to obtain a better prediction of our position. The second equation represents an updated covariance matrix with the new measurement information. The new x vector and P matrix are our posteriors, which represent our final estimate of where we are in this iteration. They will be fed back into the predict step for the next moment in time.
 
 # Designing the Math
 ## Designing the Prediction Equations
@@ -76,6 +78,28 @@ As a reminder, here are the equations that determine the update step:
 
 ![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/update_eqs2.png)
 
+### Converting between the prior and measurement space
+
+Before we can do anything, we need to convert between the prior and measurement space. This is because we have two state variables in our prior (position and velocity) but we are only measuring for one (position). In mathematical terms, our prior (x_bar) is a 1x2 matrix, while our measurement (z) is a 1x1 matrix. We need a measurement function to convert x_bar to the same form as z. It looks like this:
+
+![](https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_H.png)
+
+Here, you can see how it converts x_bar to a 1x1 matrix:
+
+https://github.com/olinrobotics/learning-resources/blob/kalman/kalman_filter/images/nd_Hx.png
+
+We will use this heavily in the following equations.
+
+### System uncertainty
+
+Our next goal is to calculate the Kalman Gain, but in order to do so we must first calculate our new system uncertainty.
+
+We need to convert the prior covariance matrix to a covariance matrix in the measurement space, and then add our new measurement of covariance. We do this using this equation:
+
+[image: S = HPH^T + R]
+
+where S is system uncertainty, H is the measurement function from before, P_bar is the prior covariance calculated in the predict step, and R is the measured covariance of the system.
+
 ### Measurement function
 ** Note: reorder, calculate system uncertainty first and subdivide into x and P
 
@@ -102,15 +126,6 @@ Now, we will move on to the equation for updating the covariance of the system.
 ### Covariance Equation
 
 [image: P = (I - KH)P_bar]
-
-### System uncertainty
-** Note: This is a jump according to previous formatting, will need to edit for clarity
-
-Once again, we need to convert the prior covariance matrix to a covariance matrix in the measurement space. We do this using this equation:
-
-[image: S = HPH^T + R]
-
-where S is system uncertainty, H is the measurement function from before, P_bar is the prior covariance calculated in the predict step, and R is the measured covariance of the system.
 
 #### Kalman Gain
 We then use the system uncertainty to calculate the Kalman Gain, in order to weight the residual we calculated earlier. The equation to calculate Kalman Gain looks like this:
